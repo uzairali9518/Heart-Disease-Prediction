@@ -1,0 +1,184 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0f1117;
+  --surface:   #1a1d27;
+  --border:    #2a2d3a;
+  --accent:    #e05c5c;
+  --accent2:   #f0a04a;
+  --text:      #eaeaea;
+  --muted:     #7a7f99;
+  --green:     #4caf82;
+  --radius:    12px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+/* ── Header ── */
+header {
+  text-align: center;
+  padding: 2.5rem 1rem 1rem;
+}
+.logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  color: var(--accent);
+  letter-spacing: 1px;
+}
+.tagline {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 0.3rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ── Main ── */
+main {
+  max-width: 760px;
+  margin: 2rem auto 4rem;
+  padding: 0 1rem;
+}
+
+/* ── Form Card ── */
+form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+}
+
+.section-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin: 1.8rem 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+}
+.section-title:first-of-type { margin-top: 0; }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+input, select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.9rem;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+input:focus, select:focus {
+  border-color: var(--accent);
+}
+select option { background: var(--surface); }
+
+/* ── Submit Button ── */
+button[type="submit"] {
+  width: 100%;
+  margin-top: 2rem;
+  padding: 0.9rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  letter-spacing: 0.5px;
+}
+button[type="submit"]:hover  { background: #c94f4f; }
+button[type="submit"]:active { transform: scale(0.98); }
+button[type="submit"]:disabled { background: var(--muted); cursor: not-allowed; }
+
+/* ── Result Card ── */
+.result-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-top: 1.5rem;
+  text-align: center;
+  animation: fadeIn 0.4s ease;
+}
+.result-card.positive { border-color: var(--accent);  }
+.result-card.negative { border-color: var(--green);   }
+
+.result-icon { font-size: 3rem; margin-bottom: 0.5rem; }
+
+.result-label {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+.result-card.positive .result-label { color: var(--accent); }
+.result-card.negative .result-label { color: var(--green);  }
+
+.result-prob {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 1rem;
+}
+
+.result-meta { display: flex; justify-content: center; gap: 0.7rem; flex-wrap: wrap; }
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.badge.High   { background: #3a1a1a; color: var(--accent);  border: 1px solid var(--accent); }
+.badge.Medium { background: #3a2e1a; color: var(--accent2); border: 1px solid var(--accent2); }
+.badge.Low    { background: #1a3a2a; color: var(--green);   border: 1px solid var(--green); }
+.model-badge  { background: #1e2130; color: var(--muted);   border: 1px solid var(--border); }
+
+/* ── Utilities ── */
+.hidden { display: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Footer ── */
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.78rem;
+  padding-bottom: 2rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 560px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  form { padding: 1.2rem; }
+}

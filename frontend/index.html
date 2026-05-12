@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Heart Disease Predictor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header>
+      <div class="logo">&#10084; CardioSynq</div>
+      <p class="tagline">Heart Disease Risk Prediction</p>
+    </header>
+
+    <!-- Form Card -->
+    <main>
+      <form id="predict-form">
+
+        <div class="section-title">Patient Information</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Age</label>
+            <input type="number" id="age" placeholder="e.g. 54" min="18" max="90" required />
+          </div>
+          <div class="field">
+            <label>Gender</label>
+            <select id="gender" required>
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-title">Clinical Measurements</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Resting Blood Pressure (mmHg)</label>
+            <input type="number" id="resting_bp" placeholder="e.g. 120" required />
+          </div>
+          <div class="field">
+            <label>Cholesterol (mg/dl)</label>
+            <input type="number" id="cholesterol" placeholder="e.g. 200" required />
+          </div>
+          <div class="field">
+            <label>Fasting Blood Sugar &gt; 120 mg/dl</label>
+            <select id="fasting_blood_sugar" required>
+              <option value="">Select</option>
+              <option value="1">Yes</option>
+              <option value="0">No</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Max Heart Rate</label>
+            <input type="number" id="max_heart_rate" placeholder="e.g. 150" required />
+          </div>
+          <div class="field">
+            <label>Oldpeak (ST depression)</label>
+            <input type="number" step="0.1" id="oldpeak" placeholder="e.g. 2.3" required />
+          </div>
+        </div>
+
+        <div class="section-title">Diagnostic Results</div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Chest Pain Type</label>
+            <select id="chest_pain_type" required>
+              <option value="">Select</option>
+              <option>Typical Angina</option>
+              <option>Atypical Angina</option>
+              <option>Non-Anginal Pain</option>
+              <option>Asymptomatic</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Resting ECG</label>
+            <select id="resting_ecg" required>
+              <option value="">Select</option>
+              <option>Normal</option>
+              <option>ST-T Wave Abnormality</option>
+              <option>Left Ventricular Hypertrophy</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Exercise Induced Angina</label>
+            <select id="exercise_angina" required>
+              <option value="">Select</option>
+              <option>Yes</option>
+              <option>No</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Slope of ST Segment</label>
+            <select id="slope" required>
+              <option value="">Select</option>
+              <option>Upsloping</option>
+              <option>Flat</option>
+              <option>Downsloping</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Thalassemia</label>
+            <select id="thal" required>
+              <option value="">Select</option>
+              <option>Normal</option>
+              <option>Fixed Defect</option>
+              <option>Reversible Defect</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" id="submit-btn">
+          <span id="btn-text">Predict Risk</span>
+          <span id="btn-loader" class="hidden">Analyzing...</span>
+        </button>
+
+      </form>
+
+      <!-- Result Card -->
+      <div id="result-card" class="result-card hidden">
+        <div id="result-icon" class="result-icon"></div>
+        <div id="result-label" class="result-label"></div>
+        <div id="result-prob" class="result-prob"></div>
+        <div class="result-meta">
+          <span id="risk-badge" class="badge"></span>
+          <span id="model-badge" class="badge model-badge"></span>
+        </div>
+      </div>
+
+    </main>
+
+    <footer>Powered by Machine Learning &mdash; For educational purposes only</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
